@@ -1,0 +1,60 @@
+# PMS development log
+
+## 2026-12-12 — Stage 0, Task 0.1 — Understand and document project requirements
+
+**COMPLETED.** The project owner accepted the requirements documentation and explicitly approved closure after reviewing the acceptance checks.
+
+**Accepted work.** Section 1.4 records the 20 registration fields, the required private bonafide certificate, and the verification and correction workflow. Section 1.5 records all six roles, the placement lifecycle, privacy boundaries, and T&P's ability to complete a drive entirely through recruiter email and spreadsheets. [Development plan, §§1.4–1.5](NIT_DELHI_PMS_DEVELOPMENT_PLAN.md#15-task-01-requirements-record--roles-recruitment-and-delivery)
+
+**Verification.** The field labels and order matched the owner's clarification. The review traced all six roles and all 14 numbered lifecycle steps to the plan and checked sources and classifications for all 30 entries in §1.5. Documentation walkthroughs covered pending academic verification, an unmatched roll number in a recruiter sheet, and two qualifying offers to one student.
+
+**Decisions carried forward — PENDING CONFIRMATION**
+
+- Stack selection, login method, correction channel, later academic updates, backlog history, and authoritative sources for backlog counts and graduation year.
+- Staff correction permissions, faculty approval triggers, offer and withdrawal policies, sensitive-attribute rules, and which offer outcomes count a student as placed.
+- Spreadsheet formats, fields authorized for recruiter sharing, recruiter portal rollout, and the scope and authority of any proposed contact-disclosure exception. Student-facing outputs must protect confidential recruiter contacts.
+- Email infrastructure, hosting and budget, retention, measurable load and availability targets, and institutional privacy and pilot approvals.
+
+**Draft discrepancies.** Section 2.2 labels the lifecycle as 20 steps and enumerates 14. The draft varies on email delivery timing, ordinary coordinator editing, faculty review triggers, and recruiter-contact exceptions. It also suggests overlapping or bundling tasks and assumes Git before its scheduled setup. Section 1.5 records the applicable owner instructions and the points still awaiting a decision. The implementation choices in §1.5 retain their PROPOSED classification.
+
+## 2026-12-12 — Stage 0, Task 0.2 — Identify missing requirements and unanswered institutional questions
+
+**COMPLETED.** The project owner reviewed the validation results and approved closure. Section 13 records 33 open questions covering registration and verification, access and privacy, eligibility and offers, recruitment operations, and technical decisions. Each question identifies its source, responsible decision-maker, priority, and affected task or decision dependency. [Question register](NIT_DELHI_PMS_DEVELOPMENT_PLAN.md#13-pending-decisions-prioritized-for-your-input--tp-confirmation)
+
+**Decision status at closure.** All 33 entries retain PENDING CONFIRMATION. The priority groups contain 13 P1, 17 P2 and 3 P3 entries. The owner's approval accepts the register as the deliverable. Each answer still belongs to its designated decision-maker.
+
+## 2026-12-12 — Stage 0, Task 0.3 — Finalize and approve the technology stack
+
+**COMPLETED.** The project owner accepted the validated technology decision record and approved task closure. The confirmed core is React, Vite, TypeScript and Tailwind CSS for the frontend, Node.js, Express and TypeScript for the backend, and PostgreSQL for the database. [Technology decisions](NIT_DELHI_PMS_DEVELOPMENT_PLAN.md#41-task-03-technology-decisions)
+
+**Session architecture.** PostgreSQL-backed server-side sessions are the confirmed preference. The browser receives an opaque session ID in an HttpOnly cookie, secured over HTTPS, with CSRF protection for state-changing requests. Institutional login and account provisioning remain PENDING CONFIRMATION under Q02 and Q11.
+
+**Decision register at closure.** Q01 records the core stack decision. Prisma ORM, validation libraries and the other stage-specific tools in §4.3 remain PROPOSED. All 32 other question entries retain PENDING CONFIRMATION. The acceptance checks covered the documentation and its consistency with the architecture, permissions and privacy requirements. Environment and runtime checks belong to their scheduled setup tasks.
+
+## 2026-12-12 — Stage 0, Task 0.4 — Plan system architecture (Modular Monolith System Architecture and Folder Layout)
+
+**COMPLETED.** The project owner approved closing Task 0.4 after final validation of Section 5 in the development plan. [System architecture](NIT_DELHI_PMS_DEVELOPMENT_PLAN.md#5-system-architecture)
+
+**Accepted work.** Section 5 documents beginner-friendly architecture concepts, the modular monolith backend structure (12 feature modules with layered `routes`, `schema`, `service`, `repository`, `serializer`, and `types` files), the frontend/backend/database/private-storage boundaries, the 8-step request and security pipeline (`requireAuth`, `requireCsrf`, `requirePermission`, input validation, record-level ownership/scope check, transactional writes, and DTO filtering), the planned folder layout and stage creation schedule, role and data boundaries for all six roles, and three end-to-end workflow traces (including full drive execution without recruiter login).
+
+**Verification.** All seven closure checks passed against Section 5: (1) modular monolith and folder layout documented, (2) frontend, backend, PostgreSQL, private storage, and 12 module boundaries defined, (3) all six user roles and boundaries mapped in §5.4, (4) all three critical workflow traces verified in §5.5, (5) backend-enforced authorization, private certificate storage/streaming, audit logging, and recruiter contact isolation confirmed, (6) full recruiter-offline lifecycle supported, and (7) alignment confirmed with the §4.1–§4.2 core stack and §13 open questions. Workspace inspection confirmed only `AGENTS.md`, `DEVELOPMENT_LOG.md`, and `NIT_DELHI_PMS_DEVELOPMENT_PLAN.md` exist, with no folders, packages, or application code created and Task 0.5 still `NOT STARTED`.
+
+**Decisions carried forward — PENDING CONFIRMATION.** All 32 unresolved questions (`Q02`–`Q33` in §13) remain `PENDING CONFIRMATION` and are mapped to affected architecture areas in §5.6. Prisma ORM, stage-specific libraries, the internal module layering convention, and the proposed folder layout retain their `PROPOSED` status until their scheduled implementation tasks. Extraction into `docs/ARCHITECTURE.md` is deferred to the scheduled documentation task after `docs/` is created in Task 0.5.
+
+## 2026-12-12 — Stage 0, Task 0.5 — Prepare project folder structure
+
+**COMPLETED.** The project owner approved closing Task 0.5 after final validation of the created folder skeleton against Section 5.2. [Folder layout](NIT_DELHI_PMS_DEVELOPMENT_PLAN.md#52-proposed-folder-layout)
+
+**Accepted work.** Created the full Stage 0 directory skeleton in `c:\Users\hp\Desktop\Placement_Project` (29 directories total: 5 parent directories and 24 leaf directories) covering `docs/`, `frontend/` (`public/`, `src/{components,hooks,layouts,pages,services,types}`), and `backend/` (`src/{config,middleware,utils,modules/<12 modules>}`, `tests/`), with empty `.gitkeep` placeholders placed strictly inside the 24 empty leaf directories. Per §5.2's creation schedule, `backend/prisma/` (Stage 2), `backend/storage/` (Stage 4), `.gitignore` (Task 0.7), and `README.md` (Task 0.9) were intentionally deferred.
+
+**Verification.** Final workspace validation confirmed `Dirs=29`, `Keeps=24`, and `LeafDiffCount=0` against the approved §5.2 skeleton, and confirmed that the only non-`.gitkeep` files are `AGENTS.md`, `DEVELOPMENT_LOG.md`, and `NIT_DELHI_PMS_DEVELOPMENT_PLAN.md`. Zero application code, package manifests, configuration files, or database tables were created, and all prior decisions remain intact.
+
+## 2026-12-12 — Stage 0, Task 0.6 — Set up the development environment
+
+**COMPLETED.** The project owner installed PostgreSQL 19 via the official Windows GUI installer, approved adding its `bin` directory to the Windows User `PATH`, and approved closing Task 0.6 after final validation.
+
+**Accepted work.** Verified existing local tools without unnecessary reinstalls (`Node.js v24.18.0`, `npm 11.16.0`, `Git 2.56.0.windows.1`, `VS Code 1.148.0`), verified the owner-installed `PostgreSQL 19` (`19.0-4` at `C:\Program Files\PostgreSQL\19`, `pgAdmin 4 version 9.20`), and appended `C:\Program Files\PostgreSQL\19\bin` to the Windows **User `PATH`** while preserving all existing entries and leaving System `PATH` and unrelated variables untouched.
+
+**Verification.** Confirmed `node --version` (`v24.18.0`), `npm --version` (`11.16.0`), and `git --version` (`git version 2.56.0.windows.1`) in fresh PowerShell runs; confirmed Windows service `postgresql-x64-19` is `Running` (`Automatic`); confirmed `pg_isready -h localhost -p 5432` reports `localhost:5432 - accepting connections` with TCP listeners on `0.0.0.0:5432` and `::5432`; and confirmed in a child `powershell.exe -NoProfile` shell loaded from the updated registry `Machine + User PATH` that `psql --version` (`psql (PostgreSQL) 19.0`) and `pg_isready -h localhost -p 5432` resolve from `PATH`. Confirmed zero database credentials, `.env` files, application code, package manifests, or PMS database tables exist in `c:\Users\hp\Desktop\Placement_Project`. (Note: Existing IDE-spawned terminals keep their inherited environment until restarted; newly opened Windows terminals read the updated User `PATH`.)
+
+**Compatibility notes carried forward.** Prisma ORM remains `PROPOSED` under §4.1. While recent Prisma ORM releases support PostgreSQL 15+ over standard PostgreSQL wire protocol and SQL semantics, direct compatibility of the selected Prisma release (`prisma migrate` and client queries) against **PostgreSQL 19.0** must be verified in Stage 2 (Tasks 2.2–2.6), with the `pg` + SQL migrations fallback documented in §4.1 if needed.
