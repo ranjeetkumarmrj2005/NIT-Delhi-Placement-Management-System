@@ -1018,7 +1018,7 @@ Question IDs preserve references to the original ten §13 items, shown here as 0
 | `0.4` | Plan system architecture | COMPLETED |
 | `0.5` | Prepare project folder structure | COMPLETED |
 | `0.6` | Set up the development environment | COMPLETED |
-| `0.7` | Initialize Git and GitHub | IN PROGRESS |
+| `0.7` | Initialize Git and GitHub | COMPLETED |
 | `0.8` | Create permanent project instructions in `AGENTS.md` | NOT STARTED |
 | `0.9` | Create baseline project documentation | NOT STARTED |
 | `0.10` | Approve the development roadmap | NOT STARTED |
