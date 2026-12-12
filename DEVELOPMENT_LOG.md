@@ -74,3 +74,11 @@
 **Accepted work.** Updated root `AGENTS.md` (preserving all 12 baseline rules and appending rules 13–17 covering approved stack/modular-monolith discipline, backend-enforced authorization, secret/student/recruiter privacy and synthetic data, pre-commit Git diff inspection and explicit push authorization, and preservation of `PENDING CONFIRMATION` policies), tidied whitespace and line 5 for Codex and Antigravity (Gemini 4 Hydrogen) compatibility, marked Task 0.8 `COMPLETED` in §14, and logged completion here.
 
 **Verification.** Verified all 17 numbered rules are present in `AGENTS.md`, confirmed zero contradictions with `NIT_DELHI_PMS_DEVELOPMENT_PLAN.md`, confirmed zero secrets/credentials/emails in `AGENTS.md`, and confirmed via `git status` and `git diff` that only `AGENTS.md`, `DEVELOPMENT_LOG.md`, and `NIT_DELHI_PMS_DEVELOPMENT_PLAN.md` were modified.
+
+## 2026-12-12 — Stage 0, Task 0.9 — Create baseline project documentation
+
+**COMPLETED.** The project owner approved closing Task 0.9 after final validation of the six baseline documentation files against `NIT_DELHI_PMS_DEVELOPMENT_PLAN.md`.
+
+**Accepted work.** Created `README.md`, `docs/PROJECT_BRIEF.md`, `docs/REQUIREMENTS.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, and `docs/USER_ROLES_AND_PERMISSIONS.md` directly from the approved master plan without introducing new policies, dependencies, or architectural changes; preserved all `CONFIRMED`, `PROPOSED`, and `PENDING CONFIRMATION` (`Q02`–`Q33`) classifications; documented all six roles and unresolved authorization questions; included an explicit independent-portfolio / non-endorsement notice in `README.md`; removed `docs/.gitkeep`; marked Task 0.9 `COMPLETED` in §14; and synchronized the Stage 0 snapshot in `README.md` and `docs/ROADMAP.md`.
+
+**Verification.** Verified all six files exist and match `NIT_DELHI_PMS_DEVELOPMENT_PLAN.md`, verified `docs/.gitkeep` was removed, validated all 25 relative Markdown links and heading anchors (`broken count = 0`), confirmed zero secrets/credentials/real student or recruiter records across all created files, and confirmed via `git status` that only the approved Task 0.9 documentation files, `NIT_DELHI_PMS_DEVELOPMENT_PLAN.md`, `DEVELOPMENT_LOG.md`, and `docs/.gitkeep` deletion are present (zero application code, packages, or database changes).
