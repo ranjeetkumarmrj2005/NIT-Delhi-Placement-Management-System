@@ -12,7 +12,7 @@ import {
   StatusBadge,
   TextInput,
 } from '../index';
-import App from '../../App';
+import { DesignSystemShowcase } from '../../pages/DesignSystemShowcase';
 
 describe('Stage 1 Task 1.2 Design System & Foundational Components', () => {
   it('renders Button variants, disabled state, and loading busy state', () => {
@@ -39,7 +39,7 @@ describe('Stage 1 Task 1.2 Design System & Foundational Components', () => {
     render(
       <div>
         <StatusBadge tone="verified">Verified</StatusBadge>
-        <StatusBadge tone="pending">Pending Confirmation (Q06)</StatusBadge>
+        <StatusBadge tone="pending">Pending Review</StatusBadge>
         <AlertBanner tone="error" title="Discrepancy Detected">
           Resolve CGPA mismatch before verification.
         </AlertBanner>
@@ -50,7 +50,7 @@ describe('Stage 1 Task 1.2 Design System & Foundational Components', () => {
     );
 
     expect(screen.getByText('Verified')).toBeInTheDocument();
-    expect(screen.getByText('Pending Confirmation (Q06)')).toBeInTheDocument();
+    expect(screen.getByText('Pending Review')).toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent('Discrepancy Detected');
     expect(screen.getByRole('status')).toHaveTextContent('Notice');
   });
@@ -91,13 +91,15 @@ describe('Stage 1 Task 1.2 Design System & Foundational Components', () => {
     expect(screen.getByText('No Drives')).toBeInTheDocument();
   });
 
-  it('renders the neutral App design-system showcase without official institutional branding', () => {
-    render(<App />);
+  it('renders the isolated developer DesignSystemShowcase without official endorsement claims', () => {
+    render(<DesignSystemShowcase />);
 
     expect(
       screen.getByText('Design System & Component Foundation'),
     ).toBeInTheDocument();
-    expect(screen.getByText('Placement Management Portal')).toBeInTheDocument();
+    expect(
+      screen.getByText('Developer-Only Component Showcase — Neutral Branding Only'),
+    ).toBeInTheDocument();
     expect(screen.queryByText(/officially endorsed/i)).not.toBeInTheDocument();
   });
 });

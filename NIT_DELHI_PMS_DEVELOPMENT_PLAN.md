@@ -1029,7 +1029,7 @@ Question IDs preserve references to the original ten §13 items, shown here as 0
 | :--- | :--- | :--- |
 | `1.1` | Design the overall interface and wireframes | COMPLETED |
 | `1.2` | Establish typography, spacing, and design components | COMPLETED |
-| `1.3` | Build main application layout | NOT STARTED |
+| `1.3` | Build main application layout | COMPLETED |
 | `1.4` | Build role-aware navigation and sidebar | NOT STARTED |
 | `1.5` | Design login and registration pages | NOT STARTED |
 | `1.6` | Create dashboard layouts for all 6 roles | NOT STARTED |
@@ -1186,7 +1186,8 @@ Question IDs preserve references to the original ten §13 items, shown here as 0
 - All Stage 0 planning, architecture, folder skeleton, environment, Git/GitHub, `AGENTS.md`, and baseline documentation tasks (`0.1`–`0.10`) are **COMPLETED**.
 - **Roadmap Approval Boundary:** The project owner's Task `0.10` approval covers the **Stages `0`–`12` development sequence and currently confirmed scope**, not unresolved institutional policies (`Q02`–`Q32`, which remain `PENDING CONFIRMATION`).
 
-### Next Scheduled Milestone (`Stage 1, Task 1.3`)
-- **Completed in Stage 1:** Tasks `1.1` (Low-fidelity wireframes in `docs/UI_WIREFRAMES.md`) and `1.2` (Design tokens & foundational primitives in `frontend/`).
-- **Next Task:** **Stage 1, Task `1.3` — Build main application layout** (starting only after Task `1.2` Git synchronization and explicit project-owner approval of the Task `1.3` proposal).
+### Next Scheduled Milestone (`Stage 1, Task 1.4`)
+- **Completed in Stage 1:** Tasks `1.1` (Low-fidelity wireframes in `docs/UI_WIREFRAMES.md`), `1.2` (Design tokens & foundational primitives in `frontend/`), and `1.3` (`AppLayout` shell, responsive drawer focus trap, disabled notification placeholder, and isolated `DesignSystemShowcase`).
+- **Next Task:** **Stage 1, Task `1.4` — Build role-aware navigation and sidebar** (starting only after Task `1.3` Git synchronization and explicit project-owner approval of the Task `1.4` proposal).
+- **Pending Visual Inspection:** Live browser visual inspection remains pending (Chrome remote debugging was unavailable in this environment) and must be completed before approving production dashboards.
 - **Stage 1 Pending Dependencies:** `Q02` (login method), `Q08` (external recruiter rollout), and `Q03` (student correction channel) remain `PENDING CONFIRMATION` and must be flagged before starting dependent Tasks `1.5`–`1.6`.
