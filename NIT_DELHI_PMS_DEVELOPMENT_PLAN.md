@@ -1,9 +1,9 @@
 # NIT DELHI PLACEMENT MANAGEMENT SYSTEM (PMS)
 # MASTER DEVELOPMENT PLAN
 
-> **Document Status:** Initial Planning Draft (Awaiting User Review & Approval)  
-> **Workspace Path:** `c:\Users\hp\Desktop\Placement_Project` (Verified empty prior to creating this plan)  
-> **Development Mode:** Planning Only — No application code, packages, or database tables have been created.  
+> **Document Status:** Stage 0 Completed (`0.1`–`0.10`) — Approved Development Roadmap Baseline  
+> **Workspace Path:** `c:\Users\hp\Desktop\Placement_Project`  
+> **Development Mode:** Stage 0 Complete — Ready for Stage 1 Review (No application code, packages, or database tables created yet)  
 > **Important Notice:** This is an independent software development and portfolio project designed for placement management workflows; it is **not** officially endorsed, hosted, or deployed by NIT Delhi. Do not use the official NIT Delhi logo, branding, or claim official institutional endorsement unless formal authorization is obtained from the appropriate NIT Delhi authorities.
 
 ---
@@ -584,9 +584,9 @@ erDiagram
   - `0.6` Set up local development environment (Node.js, PostgreSQL, code editor extensions).
   - `0.7` Initialize Git repository, `.gitignore`, and link remote **public** GitHub repository (portfolio showcase; enforce strict no-secrets, synthetic-data-only, and non-endorsement checks before every commit/push).
   - `0.8` Create permanent project rules in `AGENTS.md`.
-  - `0.9` Create baseline project documentation (`README.md`, `PROJECT_BRIEF.md`, `REQUIREMENTS.md`, `ROADMAP.md`).
+  - `0.9` Create baseline project documentation (`README.md`, `docs/PROJECT_BRIEF.md`, `docs/REQUIREMENTS.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/USER_ROLES_AND_PERMISSIONS.md`).
   - `0.10` Review and approve the development roadmap to begin Stage 1.
-- **Expected Deliverables:** Approved `NIT_DELHI_PMS_DEVELOPMENT_PLAN.md`, initialized Git repo, clean `.gitignore`, `AGENTS.md`, baseline `docs/`, working local Node & PostgreSQL installation.
+- **Expected Deliverables:** Approved `NIT_DELHI_PMS_DEVELOPMENT_PLAN.md`, initialized Git repo + `.gitignore` + public GitHub remote, `AGENTS.md`, `README.md` + baseline `docs/` files, working local Node.js (`v24.18.0`) & PostgreSQL (`19.0`) installation.
 - **Technologies Involved:** Git, GitHub, Markdown, Node.js, PostgreSQL, VS Code / Antigravity.
 - **Concepts to Learn:** Version control (commits, `.gitignore`), environment variables (`.env`), client-server architecture, modular monolith.
 - **Testing Requirements:** Verify `node -v`, `npm -v`, `git status`, and PostgreSQL connection work cleanly; verify `.env` and dummy secrets are ignored by Git.
@@ -599,7 +599,7 @@ erDiagram
 - **Dependencies:** Stage 0 completed.
 - **Detailed Tasks:**
   - `1.1` Design neutral, institution-appropriate UI wireframes/layouts (without unauthorized NIT Delhi logos).
-  - `1.2` Initialize React + Tailwind CSS (+ TypeScript) app and set up typography, spacing, and color tokens.
+  - `1.2` Initialize React + Tailwind CSS + TypeScript (`confirmed in §4.1`) app and set up typography, spacing, and color tokens.
   - `1.3` Build the main application layout shell (header, content container, footer).
   - `1.4` Build role-aware sidebar and top navigation bar.
   - `1.5` Design and build Login and Student/Recruiter Registration page layouts.
@@ -608,7 +608,7 @@ erDiagram
   - `1.8` Implement responsive layouts for desktop, tablet, and mobile screens.
   - `1.9` Test navigation flows, form validation states, and role-switcher prototype views using clearly labeled dummy data.
 - **Expected Deliverables:** Runnable `frontend/` app with navigable screens for all 6 dashboards, reusable component library, and responsive layouts.
-- **Technologies Involved:** React, Vite, Tailwind CSS, React Router, TypeScript (proposed).
+- **Technologies Involved:** React, Vite, Tailwind CSS, React Router, TypeScript (confirmed in `§4.1`).
 - **Concepts to Learn:** Components, Props, State, Client-side Routing, Responsive Design (Flexbox/Grid).
 - **Testing Requirements:** Manual browser testing across desktop & mobile widths; component render/smoke tests (e.g., Vitest + React Testing Library) verifying key routes render without errors.
 - **Completion Criteria:** All key screens and navigation flows work smoothly as a frontend prototype with clearly labeled dummy data.
@@ -617,9 +617,9 @@ erDiagram
 
 ### Stage 2: Backend and Database Foundation
 - **Stage Objective:** Set up the Express backend, connect it to PostgreSQL, establish database migrations, and verify reliable frontend-to-backend API communication.
-- **Dependencies:** Stage 0 completed (can overlap carefully after Stage 1 layouts are defined).
+- **Dependencies:** Stage 0 completed (can overlap carefully after Stage 1 layouts are defined; per `AGENTS.md` Rule 6, execute one approved task at a time).
 - **Detailed Tasks:**
-  - `2.1` Initialize Node.js + Express (+ TypeScript) backend project with modular folder structure.
+  - `2.1` Initialize Node.js + Express + TypeScript (`confirmed in §4.1`) backend project with modular folder structure.
   - `2.2` Configure local PostgreSQL database and secure `.env` connection string.
   - `2.3` Design initial core database schema (Users, Roles, Audit baseline) in Prisma/migration tool.
   - `2.4` Establish frontend-backend communication (CORS configuration, API base client, health-check call).
@@ -640,14 +640,14 @@ erDiagram
 - **Dependencies:** Stage 2 completed; Role-Permission Matrix reviewed.
 - **Detailed Tasks:**
   - `3.1` Finalize authentication approach (Email+Password vs. SSO—temporary Email+Password with Argon2id/bcrypt if SSO is pending).
-  - `3.2` Implement user login, logout, and secure token/cookie session handling.
+  - `3.2` Implement user login, logout, and PostgreSQL-backed server-side session handling (`HttpOnly` cookie + CSRF protection per `§4.2`).
   - `3.3` Implement account management (create/activate/deactivate accounts by Super Admin, password reset flow).
   - `3.4` Seed and implement Roles & Permissions tables matching `USER_ROLES_AND_PERMISSIONS.md`.
   - `3.5` Build backend authorization middleware (`requireAuth`, `requirePermission(...)`) and protected frontend route guards.
   - `3.6` Implement Super Admin user & role management UI and APIs (plus audit logging for account/role changes).
   - `3.7` Write and execute security & access-restriction tests proving unauthorized API calls return `401`/`403`.
 - **Expected Deliverables:** Working login/logout, seeded synthetic accounts for all 6 roles, backend RBAC middleware, Super Admin user-management console, `SECURITY.md` updated.
-- **Technologies Involved:** Argon2id/bcrypt, JWT / HttpOnly Cookies, Express Middleware, PostgreSQL.
+- **Technologies Involved:** PostgreSQL-backed server-side sessions (`HttpOnly` cookies + CSRF protection per `§4.2`), Express Middleware, PostgreSQL, and Argon2id/bcrypt (if password auth is confirmed under `Q02`).
 - **Concepts to Learn:** Password hashing vs. encryption, Authentication vs. Authorization, RBAC, HTTP `401 Unauthorized` vs `403 Forbidden`, Cookies/JWTs.
 - **Testing Requirements:** Automated tests verifying: valid login works, wrong password fails, expired/missing token returns `401`, Student hitting Coordinator/Admin API returns `403`.
 - **Completion Criteria:** Every role accesses only permitted endpoints and screens; manual URL/API tampering is blocked by the backend.
@@ -742,9 +742,9 @@ erDiagram
 - **Detailed Tasks:**
   - `8.1` Build Coordinator Applicant Management Dashboard per recruitment drive.
   - `8.2` Implement clean Applicant List Excel Export (strictly excluding private HR contacts & unauthorized student docs).
-  - `8.3` Build Configurable Recruitment Rounds manager per drive (e.g., Shortlist -> OA -> GD -> Tech 1 -> Tech 2 -> HR -> Final).
-  - `8.4` Build Excel Shortlist/Result Upload parser with dynamic column-mapping UI (handles varying recruiter column headers).
-  - `8.5` Implement Roll-Number Matching engine, duplicate/unmatched row detector, and mandatory **Preview & Confirm** step (never silently overwrites).
+  - `8.3` Build Configurable Recruitment Rounds manager per drive (e.g., Shortlist -> OA -> GD -> Tech 1 -> Tech 2 -> HR -> Final) and shortlist/result upload intake prerequisites.
+  - `8.4` Build Excel Shortlist/Result Upload parser with dynamic column-mapping UI (handling varying recruiter column headers), row validation, and Roll-Number Matching engine (detecting matched, duplicate, and unmatched rows).
+  - `8.5` Implement mandatory Excel Upload Preview & Confirm step with error handling and controlled, explicitly confirmed application of results (never silently overwrites).
   - `8.6` Implement Shortlist & OA Result status updates (keeping stage statuses cleanly separated).
   - `8.7` Implement Multiple Interview Round tracking and result updates.
   - `8.8` Implement Final Selection recording (`final_selections` with offer details, stipend/CTC units).
@@ -958,7 +958,7 @@ Question IDs preserve references to the original ten §13 items, shown here as 0
 | ID | Question | Source | Responsible decision-maker | Affected task and decision dependency | Priority | Current status |
 | --- | --- | --- | --- | --- | --- | --- |
 | 01 | Which proposed frontend, backend, database, migration and validation tools does the owner approve for the modular monolith? | §4.1, §5.1 | Project Owner | 0.3 · at stack selection, before project setup | P1 | CONFIRMED — core stack (§4.1). Prisma and stage-specific validation tooling are PROPOSED. |
-| 33 | Which task descriptions should be aligned at roadmap review? Section 7 assigns the import parser to 8.4 and roll-number matching to 8.5, while §14 assigns matching to 8.4. | §7, §14 | Project Owner | 0.10 · before roadmap sign-off, affects 8.4 and 8.5 | P1 | PENDING CONFIRMATION |
+| 33 | Which task descriptions should be aligned at roadmap review? Section 7 assigns the import parser to 8.4 and roll-number matching to 8.5, while §14 assigns matching to 8.4. | §7, §14 | Project Owner | 0.10 · before roadmap sign-off, affects 8.4 and 8.5 | P1 | CONFIRMED — Task 8.3 retains configurable rounds & upload intake; 8.4 covers Excel parsing, validation & roll-number matching; 8.5 covers preview, error handling & controlled application of results. |
 | 02 | Which login methods can IT support for institutional users and, if enabled, external recruiters? Which domains, identity claims and recovery methods can the PMS rely on? | §4.1, §6.2, §10 | Institutional IT | 1.5 · before specifying login screens, finalize in 3.1 | P1 | PENDING CONFIRMATION |
 | 08 | When should external recruiter access open? Who approves the rollout and verifies the recruiter represents the company before activation? T&P must be able to operate every drive independently. | §1.2, §2.2, §3.3 | T&P Cell | 1.5 · before scoping recruiter registration, affects 5.2 and 5.3 | P1 | PENDING CONFIRMATION |
 | 03 | How should a student submit a correction request after the profile locks, and how will the student learn its disposition? | §1.4, §3.3 | T&P Cell | 1.6 · before specifying the student dashboard, implement in 4.8 | P1 | PENDING CONFIRMATION |
@@ -1021,7 +1021,7 @@ Question IDs preserve references to the original ten §13 items, shown here as 0
 | `0.7` | Initialize Git and GitHub | COMPLETED |
 | `0.8` | Create permanent project instructions in `AGENTS.md` | COMPLETED |
 | `0.9` | Create baseline project documentation | COMPLETED |
-| `0.10` | Approve the development roadmap | NOT STARTED |
+| `0.10` | Approve the development roadmap | COMPLETED |
 
 ### Stage 1: UI/UX Design and Frontend Foundation
 | Task | Description | Status |
@@ -1114,9 +1114,9 @@ Question IDs preserve references to the original ten §13 items, shown here as 0
 | :--- | :--- | :--- |
 | `8.1` | Build applicant management dashboard | NOT STARTED |
 | `8.2` | Implement applicant Excel export | NOT STARTED |
-| `8.3` | Implement configurable recruitment rounds & shortlist upload | NOT STARTED |
-| `8.4` | Implement roll-number matching engine | NOT STARTED |
-| `8.5` | Implement Excel upload preview, error handling, and confirmation | NOT STARTED |
+| `8.3` | Implement configurable recruitment rounds and shortlist upload prerequisites | NOT STARTED |
+| `8.4` | Implement Excel parsing, validation, and roll-number matching engine | NOT STARTED |
+| `8.5` | Implement Excel upload preview, error handling, and confirmed result updates | NOT STARTED |
 | `8.6` | Implement OA result management | NOT STARTED |
 | `8.7` | Implement multiple interview rounds tracking | NOT STARTED |
 | `8.8` | Implement final result upload and offer recording | NOT STARTED |
@@ -1181,13 +1181,10 @@ Question IDs preserve references to the original ten §13 items, shown here as 0
 
 ## 15. Immediate Next Steps
 
-### What You Should Do First in Google Antigravity
-1. **Review this entire document** (`NIT_DELHI_PMS_DEVELOPMENT_PLAN.md`) carefully.
-2. **Reply with your feedback and answers to Priority 1 questions** in Section 13 (especially: TypeScript approval, starting auth method, and in-portal correction requests).
-3. **Check local tools** on your Windows machine (whether Node.js, Git, and PostgreSQL are already installed, or if we should guide you through installing them in Task `0.6`).
+### Stage 0 Completed (`Tasks 0.1–0.10`) — Roadmap Sign-Off Scope
+- All Stage 0 planning, architecture, folder skeleton, environment, Git/GitHub, `AGENTS.md`, and baseline documentation tasks (`0.1`–`0.10`) are **COMPLETED**.
+- **Roadmap Approval Boundary:** The project owner's Task `0.10` approval covers the **Stages `0`–`12` development sequence and currently confirmed scope**, not unresolved institutional policies (`Q02`–`Q32`, which remain `PENDING CONFIRMATION`).
 
-### What to Ask Next (Recommended First Execution Task)
-Once you approve this plan, the very next task to perform is **Stage 0 (Tasks `0.3`–`0.10`: Finalizing Tech Stack & Creating `AGENTS.md`, `.gitignore`, Git initialization, and Baseline Documentation)**.
-
-You can prompt Antigravity / Codex with:
-> *"I approve `NIT_DELHI_PMS_DEVELOPMENT_PLAN.md` (with my answers to Priority 1 questions below). Let's start Stage 0: help me check/install Node.js, Git, and PostgreSQL (`0.6`), initialize Git & `.gitignore` (`0.7`), and create `AGENTS.md` (`0.8`) and `README.md` (`0.9`). Explain each step before making changes."*
+### Next Scheduled Milestone (`Stage 1, Task 1.1`)
+- **Next Task:** **Stage 1, Task `1.1` — Design neutral, institution-appropriate UI wireframes/layouts** (starting only after explicit project-owner approval, following `AGENTS.md` one task at a time).
+- **Stage 1 Pending Dependencies:** `Q02` (login method), `Q08` (external recruiter rollout), and `Q03` (student correction channel) remain `PENDING CONFIRMATION` and must be flagged before starting dependent Tasks `1.5`–`1.6`.

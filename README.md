@@ -20,9 +20,9 @@ For the full stakeholder narrative and lifecycle overview, see [docs/PROJECT_BRI
 
 ## Current Project Status
 
-- **Active Stage:** **Stage 0 — Project Planning and Environment Setup** (no application code, packages, or database tables have been created yet).
-- **Completed Tasks:** `0.1` (Requirements), `0.2` (Open Questions Register), `0.3` (Technology Stack), `0.4` (Modular Monolith Architecture), `0.5` (Folder Skeleton), `0.6` (Local Environment Setup), `0.7` (Git & Public GitHub Setup), `0.8` (`AGENTS.md` Multi-Agent Rules), `0.9` (Baseline Project Documentation).
-- **Next Scheduled Task:** `0.10` (Roadmap Review & Approval).
+- **Active Stage:** **Stage 0 — Completed (`0.1`–`0.10`)**; ready for **Stage 1** UI/UX review (no application code, packages, or database tables have been created yet).
+- **Completed Tasks:** `0.1` (Requirements), `0.2` (Open Questions Register), `0.3` (Technology Stack), `0.4` (Modular Monolith Architecture), `0.5` (Folder Skeleton), `0.6` (Local Environment Setup), `0.7` (Git & Public GitHub Setup), `0.8` (`AGENTS.md` Multi-Agent Rules), `0.9` (Baseline Project Documentation), `0.10` (Development Roadmap Approved — covering sequence and currently confirmed scope).
+- **Next Scheduled Task:** Stage 1, Task `1.1` (UI wireframes/layouts, pending owner approval to begin).
 - **Authoritative Status & History:** See [NIT_DELHI_PMS_DEVELOPMENT_PLAN.md](NIT_DELHI_PMS_DEVELOPMENT_PLAN.md) (`§14`) and [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
 
 ---
