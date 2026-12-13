@@ -91,7 +91,9 @@ describe('Stage 1 Task 1.3 AppLayout Shell', () => {
   it('renders App using AppLayout separately from the developer showcase without internal question IDs', () => {
     render(<App />);
 
-    expect(screen.getByText('Placement Workspace')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Dashboard' }),
+    ).toBeInTheDocument();
     expect(
       screen.queryByText('Design System & Component Foundation'),
     ).not.toBeInTheDocument();

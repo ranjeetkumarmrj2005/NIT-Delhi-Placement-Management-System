@@ -8,10 +8,12 @@ export interface AppLayoutProps {
   seasonLabel?: string;
   /** Role or workspace label displayed above sidebar navigation. */
   roleLabel?: string;
-  /** Signed-in user display name (synthetic placeholder during Stage 1). */
+  /** Signed-in user display name (placeholder defaults to Guest User). */
   userName?: string;
-  /** Custom sidebar navigation content (populated per role in Task 1.4). */
-  sidebar?: ReactNode;
+  /** Custom sidebar navigation content or render callback receiving drawer controls. */
+  sidebar?:
+    | ReactNode
+    | ((context: { closeDrawer: () => void; isMobileDrawer: boolean }) => ReactNode);
   /** Optional custom actions placed in the right side of the top header. */
   headerActions?: ReactNode;
   /** Main page content rendered inside the light SaaS workspace container. */
@@ -34,7 +36,7 @@ export function AppLayout({
   portalName = 'Placement Management Portal',
   seasonLabel = 'Season 2026–27',
   roleLabel = 'Portal Workspace',
-  userName = 'Riya Sharma',
+  userName = 'Guest User',
   sidebar,
   headerActions,
   children,
@@ -101,6 +103,12 @@ export function AppLayout({
   }, [drawerOpen]);
 
   function renderSidebarContent(isMobileDrawer: boolean) {
+    const closeDrawer = isMobileDrawer ? () => setDrawerOpen(false) : () => {};
+    const resolvedSidebar =
+      typeof sidebar === 'function'
+        ? sidebar({ closeDrawer, isMobileDrawer })
+        : sidebar;
+
     return (
       <div className="flex h-full flex-col bg-[#0F172A] text-[#CBD5E1]">
         {/* Brand Header */}
@@ -140,7 +148,7 @@ export function AppLayout({
           aria-label={isMobileDrawer ? 'Mobile navigation' : 'Primary navigation'}
           className="flex-1 overflow-y-auto px-3 py-4"
         >
-          {sidebar ?? (
+          {resolvedSidebar ?? (
             <div className="space-y-1">
               <p className="px-3 pb-1 text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase">
                 Menu
@@ -228,26 +236,23 @@ export function AppLayout({
             </span>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            {headerActions ?? (
-              <>
-                <button
-                  type="button"
-                  disabled
-                  aria-disabled="true"
-                  aria-label="Notifications (coming soon)"
-                  title="Notifications will be enabled in a future step"
-                  className="inline-flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] opacity-60"
-                >
-                  <Bell className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <div className="hidden items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 sm:flex">
-                  <span className="text-xs font-medium text-[#0F172A]">
-                    {userName}
-                  </span>
-                </div>
-              </>
-            )}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            {headerActions}
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              aria-label="Notifications (coming soon)"
+              title="Notifications will be enabled in a future step"
+              className="inline-flex h-9 w-9 shrink-0 cursor-not-allowed items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] opacity-60"
+            >
+              <Bell className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <div className="hidden items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 sm:flex">
+              <span className="text-xs font-medium text-[#0F172A]">
+                {userName}
+              </span>
+            </div>
           </div>
         </header>
 
