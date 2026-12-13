@@ -612,6 +612,7 @@ erDiagram
 - **Concepts to Learn:** Components, Props, State, Client-side Routing, Responsive Design (Flexbox/Grid).
 - **Testing Requirements:** Manual browser testing across desktop & mobile widths; component render/smoke tests (e.g., Vitest + React Testing Library) verifying key routes render without errors.
 - **Completion Criteria:** All key screens and navigation flows work smoothly as a frontend prototype with clearly labeled dummy data.
+- **Approved UI/UX Design Baseline (Recorded at Task `1.2` Closure):** Modern, light-themed SaaS interface (`#F8FAFC` canvas, `#FFFFFF` cards, `#E2E8F0` borders) paired with a deep navy-blue sidebar (`#0F172A`, active `#1E3A8A`, muted `#94A3B8`), restrained blue accents (`#2563EB`), `Inter` UI typography, `JetBrains Mono` (`tabular-nums`) for technical/numeric values, generous spacing, accessible contrast (`WCAG AA`), keyboard navigation, responsive desktop/tablet/mobile layouts, and plain-English user-facing labels (never exposing internal question IDs like `Q06` or `Q30` in ordinary student/coordinator screens, while keeping unresolved institutional policies `PENDING CONFIRMATION`). The Task `1.2` component showcase remains strictly developer-facing and separate from production application navigation.
 
 ---
 
@@ -1027,7 +1028,7 @@ Question IDs preserve references to the original ten §13 items, shown here as 0
 | Task | Description | Status |
 | :--- | :--- | :--- |
 | `1.1` | Design the overall interface and wireframes | COMPLETED |
-| `1.2` | Establish typography, spacing, and design components | NOT STARTED |
+| `1.2` | Establish typography, spacing, and design components | COMPLETED |
 | `1.3` | Build main application layout | NOT STARTED |
 | `1.4` | Build role-aware navigation and sidebar | NOT STARTED |
 | `1.5` | Design login and registration pages | NOT STARTED |
@@ -1185,6 +1186,7 @@ Question IDs preserve references to the original ten §13 items, shown here as 0
 - All Stage 0 planning, architecture, folder skeleton, environment, Git/GitHub, `AGENTS.md`, and baseline documentation tasks (`0.1`–`0.10`) are **COMPLETED**.
 - **Roadmap Approval Boundary:** The project owner's Task `0.10` approval covers the **Stages `0`–`12` development sequence and currently confirmed scope**, not unresolved institutional policies (`Q02`–`Q32`, which remain `PENDING CONFIRMATION`).
 
-### Next Scheduled Milestone (`Stage 1, Task 1.1`)
-- **Next Task:** **Stage 1, Task `1.1` — Design neutral, institution-appropriate UI wireframes/layouts** (starting only after explicit project-owner approval, following `AGENTS.md` one task at a time).
+### Next Scheduled Milestone (`Stage 1, Task 1.3`)
+- **Completed in Stage 1:** Tasks `1.1` (Low-fidelity wireframes in `docs/UI_WIREFRAMES.md`) and `1.2` (Design tokens & foundational primitives in `frontend/`).
+- **Next Task:** **Stage 1, Task `1.3` — Build main application layout** (starting only after Task `1.2` Git synchronization and explicit project-owner approval of the Task `1.3` proposal).
 - **Stage 1 Pending Dependencies:** `Q02` (login method), `Q08` (external recruiter rollout), and `Q03` (student correction channel) remain `PENDING CONFIRMATION` and must be flagged before starting dependent Tasks `1.5`–`1.6`.

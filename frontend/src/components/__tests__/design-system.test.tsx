@@ -1,0 +1,103 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import {
+  AlertBanner,
+  Button,
+  Card,
+  EmptyState,
+  FormField,
+  KpiCard,
+  PageHeader,
+  SkeletonCard,
+  StatusBadge,
+  TextInput,
+} from '../index';
+import App from '../../App';
+
+describe('Stage 1 Task 1.2 Design System & Foundational Components', () => {
+  it('renders Button variants, disabled state, and loading busy state', () => {
+    render(
+      <div>
+        <Button variant="primary">Apply</Button>
+        <Button variant="secondary" isLoading>
+          Submitting
+        </Button>
+        <Button variant="danger" disabled>
+          Mark Verified
+        </Button>
+      </div>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Apply' })).toBeEnabled();
+    const loadingBtn = screen.getByRole('button', { name: 'Submitting' });
+    expect(loadingBtn).toBeDisabled();
+    expect(loadingBtn).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByRole('button', { name: 'Mark Verified' })).toBeDisabled();
+  });
+
+  it('renders semantic StatusBadge and AlertBanner with accessible roles', () => {
+    render(
+      <div>
+        <StatusBadge tone="verified">Verified</StatusBadge>
+        <StatusBadge tone="pending">Pending Confirmation (Q06)</StatusBadge>
+        <AlertBanner tone="error" title="Discrepancy Detected">
+          Resolve CGPA mismatch before verification.
+        </AlertBanner>
+        <AlertBanner tone="info" title="Notice">
+          Read-only after submission.
+        </AlertBanner>
+      </div>,
+    );
+
+    expect(screen.getByText('Verified')).toBeInTheDocument();
+    expect(screen.getByText('Pending Confirmation (Q06)')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('Discrepancy Detected');
+    expect(screen.getByRole('status')).toHaveTextContent('Notice');
+  });
+
+  it('renders accessible FormField states including read-only and inline errors', () => {
+    render(
+      <div>
+        <FormField id="roll-no" label="Roll Number">
+          <TextInput id="roll-no" value="2024ECE901" readOnly monospace />
+        </FormField>
+        <FormField id="cgpa" label="CGPA" required error="Invalid CGPA">
+          <TextInput id="cgpa" defaultValue="12.5" hasError />
+        </FormField>
+      </div>,
+    );
+
+    const rollInput = screen.getByLabelText('Roll Number');
+    expect(rollInput).toHaveAttribute('readonly');
+    const cgpaInput = screen.getByLabelText(/CGPA/);
+    expect(cgpaInput).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByRole('alert')).toHaveTextContent('Invalid CGPA');
+  });
+
+  it('renders Card, KpiCard, PageHeader, SkeletonCard, and EmptyState primitives', () => {
+    render(
+      <div>
+        <PageHeader title="Header Title" breadcrumbs={['Home', 'Section']} />
+        <Card>Card Body</Card>
+        <KpiCard label="Unique Placed" value={145} />
+        <SkeletonCard />
+        <EmptyState title="No Drives" description="Try clearing filters." />
+      </div>,
+    );
+
+    expect(screen.getByText('Header Title')).toBeInTheDocument();
+    expect(screen.getByText('Card Body')).toBeInTheDocument();
+    expect(screen.getByText('145')).toBeInTheDocument();
+    expect(screen.getByText('No Drives')).toBeInTheDocument();
+  });
+
+  it('renders the neutral App design-system showcase without official institutional branding', () => {
+    render(<App />);
+
+    expect(
+      screen.getByText('Design System & Component Foundation'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Placement Management Portal')).toBeInTheDocument();
+    expect(screen.queryByText(/officially endorsed/i)).not.toBeInTheDocument();
+  });
+});

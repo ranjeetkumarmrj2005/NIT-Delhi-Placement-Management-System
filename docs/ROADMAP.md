@@ -17,7 +17,8 @@
 ## 2. Current Stage 0 Status Snapshot
 
 - **Stage 0 Status:** **Completed** (`0.1`–`0.10`: Requirements, Open Questions, Tech Stack, Architecture, Folder Skeleton, Local Environment `Node v24.18.0` & `PostgreSQL 19.0`, Git & Public GitHub, `AGENTS.md` 17 Rules, Baseline Docs, Roadmap Sign-Off).
-- **Next Scheduled Task:** Stage 1, Task `1.1` (after explicit owner approval; `Q02`, `Q08`, and `Q03` remain `PENDING CONFIRMATION` for Stage 1 Tasks `1.5`–`1.6`).
+- **Stage 1 Progress:** Tasks `1.1` (`docs/UI_WIREFRAMES.md`) and `1.2` (Design tokens & foundational primitives in `frontend/`) are **Completed**. Next scheduled task: **Task `1.3`** (pending owner approval).
+- **Approved Stage 1 UI/UX Direction (Task `1.2`):** Clean light-themed SaaS workspace (`#F8FAFC` / `#FFFFFF`), deep navy sidebar (`#0F172A`, muted `#94A3B8`), restrained blue accent (`#2563EB`), `Inter` + `JetBrains Mono` typography, generous spacing, plain-English labels (never exposing internal IDs like `Q06` or `Q30` in user-facing UI), and keeping the Task `1.2` showcase strictly separate from production app navigation.
 
 ---
 
