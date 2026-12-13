@@ -1031,7 +1031,7 @@ Question IDs preserve references to the original ten §13 items, shown here as 0
 | `1.2` | Establish typography, spacing, and design components | COMPLETED |
 | `1.3` | Build main application layout | COMPLETED |
 | `1.4` | Build role-aware navigation and sidebar | COMPLETED |
-| `1.5` | Design login and registration pages | NOT STARTED |
+| `1.5` | Design login and registration pages | COMPLETED |
 | `1.6` | Create dashboard layouts for all 6 roles | NOT STARTED |
 | `1.7` | Create reusable forms, tables, buttons, and status indicators | NOT STARTED |
 | `1.8` | Implement responsive layouts | NOT STARTED |
@@ -1186,8 +1186,8 @@ Question IDs preserve references to the original ten §13 items, shown here as 0
 - All Stage 0 planning, architecture, folder skeleton, environment, Git/GitHub, `AGENTS.md`, and baseline documentation tasks (`0.1`–`0.10`) are **COMPLETED**.
 - **Roadmap Approval Boundary:** The project owner's Task `0.10` approval covers the **Stages `0`–`12` development sequence and currently confirmed scope**, not unresolved institutional policies (`Q02`–`Q32`, which remain `PENDING CONFIRMATION`).
 
-### Next Scheduled Milestone (`Stage 1, Task 1.5`)
-- **Completed in Stage 1:** Tasks `1.1` (Low-fidelity wireframes in `docs/UI_WIREFRAMES.md`), `1.2` (Design tokens & foundational primitives in `frontend/`), `1.3` (`AppLayout` shell, responsive drawer focus trap, disabled notification placeholder, and isolated `DesignSystemShowcase`), and `1.4` (Centralized 6-role navigation config in `roleNavigation.ts`, `SidebarNav`, dev-only `RolePreviewSwitcher`, and production `SignedOutWorkspace` isolation).
-- **Next Task:** **Stage 1, Task `1.5` — Design login and registration pages** (starting only after Task `1.4` Git synchronization and explicit project-owner approval of the Task `1.5` proposal).
+### Next Scheduled Milestone (`Stage 1, Task 1.6`)
+- **Completed in Stage 1:** Tasks `1.1` (Low-fidelity wireframes in `docs/UI_WIREFRAMES.md`), `1.2` (Design tokens & foundational primitives in `frontend/`), `1.3` (`AppLayout` shell and isolated `DesignSystemShowcase`), `1.4` (Centralized 6-role navigation, `SidebarNav`, dev-only `RolePreviewSwitcher`, and production `SignedOutWorkspace`), and `1.5` (`AuthLayout`, `LoginPage`, 4-step `StudentRegistrationPage` with all `20` confirmed fields + separate bonafide selection, and optional `RecruiterRegistrationPage` with in-memory state only).
+- **Next Task:** **Stage 1, Task `1.6` — Create dashboard layouts for all 6 roles** (starting only after Task `1.5` Git synchronization and explicit project-owner approval of the Task `1.6` proposal).
 - **Pending Visual Inspection:** Live browser visual inspection remains pending (Chrome remote debugging was unavailable in this environment) and must be completed before approving production dashboards.
-- **Stage 1 Pending Dependencies:** `Q02` (login method), `Q08` (external recruiter rollout), `Q03` (student correction channel), `Q13` (staff role/scope assignment grants), and `Q14` (authorized T&P editors) remain `PENDING CONFIRMATION`; `Q02` and `Q08` must be flagged before starting Task `1.5` and `Q03` before Task `1.6`.
+- **Stage 1 Pending Dependencies:** `Q02` (login method), `Q08` (external recruiter rollout), `Q03` (student correction channel), `Q05` (faculty sign-off triggers), `Q06` (institute policy rules), `Q13` (staff role/scope grants), `Q14` (authorized T&P editors), `Q18` (20-field validation/grading rules), `Q21` (bonafide formats/limits), `Q25` (Gender/PwD rule use), and `Q30` (analytics offer counting) remain `PENDING CONFIRMATION`; `Q03` and `Q08` must be flagged before starting Task `1.6`.

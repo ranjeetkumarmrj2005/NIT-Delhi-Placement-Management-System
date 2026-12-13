@@ -1,4 +1,9 @@
-import type { InputHTMLAttributes, ReactNode } from 'react';
+import type {
+  InputHTMLAttributes,
+  ReactNode,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+} from 'react';
 
 export interface FormFieldProps {
   id: string;
@@ -77,6 +82,64 @@ export function TextInput({
       readOnly={readOnly}
       aria-invalid={hasError || undefined}
       className={`h-9 w-full rounded-lg border px-3 text-sm transition-colors duration-150 placeholder:text-[#94A3B8] focus-visible:outline-2 focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:opacity-60 ${stateClasses} ${fontClass} ${className}`}
+      {...rest}
+    />
+  );
+}
+
+export interface SelectInputProps extends SelectHTMLAttributes<HTMLSelectElement> {
+  hasError?: boolean;
+}
+
+/**
+ * Styled select control matching TextInput borders, focus rings, and validation states.
+ */
+export function SelectInput({
+  hasError = false,
+  className = '',
+  children,
+  ...rest
+}: SelectInputProps) {
+  const stateClasses = hasError
+    ? 'border-[#B91C1C] bg-[#FEF2F2] text-[#0F172A] focus-visible:outline-[#B91C1C]'
+    : 'border-[#CBD5E1] bg-white text-[#0F172A] hover:border-[#94A3B8] focus-visible:outline-[#2563EB]';
+
+  return (
+    <select
+      aria-invalid={hasError || undefined}
+      className={`h-9 w-full rounded-lg border px-3 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:opacity-60 ${stateClasses} ${className}`}
+      {...rest}
+    >
+      {children}
+    </select>
+  );
+}
+
+export interface TextareaInputProps
+  extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  hasError?: boolean;
+}
+
+/**
+ * Styled multi-line textarea matching TextInput borders, focus rings, and validation states.
+ */
+export function TextareaInput({
+  hasError = false,
+  readOnly = false,
+  className = '',
+  ...rest
+}: TextareaInputProps) {
+  const stateClasses = hasError
+    ? 'border-[#B91C1C] bg-[#FEF2F2] text-[#0F172A] focus-visible:outline-[#B91C1C]'
+    : readOnly
+      ? 'border-[#E2E8F0] bg-[#F1F5F9] text-[#475569] cursor-default'
+      : 'border-[#CBD5E1] bg-white text-[#0F172A] hover:border-[#94A3B8] focus-visible:outline-[#2563EB]';
+
+  return (
+    <textarea
+      readOnly={readOnly}
+      aria-invalid={hasError || undefined}
+      className={`min-h-[84px] w-full rounded-lg border px-3 py-2 text-sm transition-colors duration-150 placeholder:text-[#94A3B8] focus-visible:outline-2 focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:opacity-60 ${stateClasses} ${className}`}
       {...rest}
     />
   );

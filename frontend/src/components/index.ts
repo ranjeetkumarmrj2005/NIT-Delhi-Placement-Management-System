@@ -13,8 +13,12 @@ export {
 export { EmptyState, type EmptyStateProps } from './EmptyState';
 export {
   FormField,
+  SelectInput,
+  TextareaInput,
   TextInput,
   type FormFieldProps,
+  type SelectInputProps,
+  type TextareaInputProps,
   type TextInputProps,
 } from './FormField';
 export { PageHeader, type PageHeaderProps } from './PageHeader';

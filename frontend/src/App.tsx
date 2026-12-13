@@ -9,13 +9,20 @@ import {
 } from './components';
 import {
   AppLayout,
+  AuthLayout,
   RolePreviewSwitcher,
   SidebarNav,
   getRoleNavigation,
   resolveActiveNavItem,
 } from './layouts';
 import { DesignSystemShowcase } from './pages/DesignSystemShowcase';
+import { LoginPage } from './pages/LoginPage';
+import { RecruiterRegistrationPage } from './pages/RecruiterRegistrationPage';
+import { StudentRegistrationPage } from './pages/StudentRegistrationPage';
+import type { AuthScreenView } from './types/authRegistration';
 import type { UserRole } from './types/navigation';
+
+export type DevPreviewScreen = 'workspace' | AuthScreenView;
 
 function isDevShowcaseRequested(): boolean {
   if (!import.meta.env.DEV || typeof window === 'undefined') {
@@ -64,14 +71,19 @@ export function SignedOutWorkspace() {
 export interface AppProps {
   /** Optional initial preview role override (used in dev/tests only). */
   initialPreviewRole?: UserRole | string;
+  /** Optional initial preview screen override (used in dev/tests only). */
+  initialScreen?: DevPreviewScreen;
 }
 
 /**
  * Root application component.
- * Production builds expose only the signed-out fallback workspace without dev role switching
- * or synthetic personas; dev mode enables RolePreviewSwitcher and the isolated showcase query param.
+ * Production builds expose only the signed-out fallback workspace without dev screen/role switchers
+ * or synthetic personas; dev mode enables Task 1.4/1.5 previews and the isolated showcase query param.
  */
-export function App({ initialPreviewRole = 'student' }: AppProps) {
+export function App({
+  initialPreviewRole = 'student',
+  initialScreen = 'workspace',
+}: AppProps) {
   if (!import.meta.env.DEV) {
     return <SignedOutWorkspace />;
   }
@@ -80,14 +92,52 @@ export function App({ initialPreviewRole = 'student' }: AppProps) {
     return <DesignSystemShowcase />;
   }
 
-  return <DevRolePreviewApp initialPreviewRole={initialPreviewRole} />;
+  return (
+    <DevPreviewShell
+      initialPreviewRole={initialPreviewRole}
+      initialScreen={initialScreen}
+    />
+  );
 }
 
-function DevRolePreviewApp({
+function DevScreenSelector({
+  screen,
+  onChangeScreen,
+}: {
+  screen: DevPreviewScreen;
+  onChangeScreen: (next: DevPreviewScreen) => void;
+}) {
+  return (
+    <div className="flex items-center gap-2">
+      <label htmlFor="dev-screen-preview-select" className="sr-only">
+        Preview screen (development only)
+      </label>
+      <select
+        id="dev-screen-preview-select"
+        aria-label="Preview screen (development only)"
+        value={screen}
+        onChange={(event) =>
+          onChangeScreen(event.target.value as DevPreviewScreen)
+        }
+        className="h-9 max-w-[140px] truncate rounded-lg border border-[#CBD5E1] bg-white px-2.5 text-xs font-medium text-[#0F172A] transition-colors duration-150 hover:border-[#94A3B8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:max-w-none"
+      >
+        <option value="workspace">Role Workspace</option>
+        <option value="login">Sign In Page</option>
+        <option value="student-registration">Student Registration</option>
+        <option value="recruiter-registration">Recruiter Request</option>
+      </select>
+    </div>
+  );
+}
+
+function DevPreviewShell({
   initialPreviewRole = 'student',
+  initialScreen = 'workspace',
 }: {
   initialPreviewRole?: UserRole | string;
+  initialScreen?: DevPreviewScreen;
 }) {
+  const [screen, setScreen] = useState<DevPreviewScreen>(initialScreen);
   const [previewRole, setPreviewRole] = useState<string>(initialPreviewRole);
   const roleConfig = getRoleNavigation(previewRole);
   const [activeNavId, setActiveNavId] = useState<string>(
@@ -102,6 +152,54 @@ function DevRolePreviewApp({
     setActiveNavId(nextConfig?.defaultNavId ?? 'dashboard');
   }
 
+  if (screen === 'login') {
+    return (
+      <AuthLayout
+        maxWidth="sm"
+        headerAction={
+          <DevScreenSelector screen={screen} onChangeScreen={setScreen} />
+        }
+      >
+        <LoginPage
+          onNavigateStudentRegistration={() =>
+            setScreen('student-registration')
+          }
+          onNavigateRecruiterRegistration={() =>
+            setScreen('recruiter-registration')
+          }
+        />
+      </AuthLayout>
+    );
+  }
+
+  if (screen === 'student-registration') {
+    return (
+      <AuthLayout
+        maxWidth="lg"
+        headerAction={
+          <DevScreenSelector screen={screen} onChangeScreen={setScreen} />
+        }
+      >
+        <StudentRegistrationPage onNavigateLogin={() => setScreen('login')} />
+      </AuthLayout>
+    );
+  }
+
+  if (screen === 'recruiter-registration') {
+    return (
+      <AuthLayout
+        maxWidth="lg"
+        headerAction={
+          <DevScreenSelector screen={screen} onChangeScreen={setScreen} />
+        }
+      >
+        <RecruiterRegistrationPage
+          onNavigateLogin={() => setScreen('login')}
+        />
+      </AuthLayout>
+    );
+  }
+
   if (!roleConfig || !activeNavItem) {
     return <SignedOutWorkspace />;
   }
@@ -113,10 +211,13 @@ function DevRolePreviewApp({
       roleLabel={roleConfig.roleLabel}
       userName={roleConfig.previewPersonaName}
       headerActions={
-        <RolePreviewSwitcher
-          selectedRole={roleConfig.role}
-          onChangeRole={handleRoleChange}
-        />
+        <div className="flex items-center gap-2">
+          <DevScreenSelector screen={screen} onChangeScreen={setScreen} />
+          <RolePreviewSwitcher
+            selectedRole={roleConfig.role}
+            onChangeRole={handleRoleChange}
+          />
+        </div>
       }
       sidebar={({ closeDrawer }) => (
         <SidebarNav
