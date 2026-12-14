@@ -20,7 +20,7 @@ export function PageHeader({
     <header className="flex flex-col gap-4 border-b border-[#E2E8F0] pb-5 sm:flex-row sm:items-center sm:justify-between">
       <div className="space-y-1">
         {breadcrumbs && breadcrumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="text-xs text-[#64748B]">
+          <nav aria-label="Breadcrumb" className="text-[13px] text-[#64748B]">
             <ol className="flex flex-wrap items-center gap-1.5">
               {breadcrumbs.map((crumb, idx) => (
                 <li key={crumb} className="inline-flex items-center gap-1.5">
@@ -39,11 +39,13 @@ export function PageHeader({
             </ol>
           </nav>
         )}
-        <h1 className="text-2xl leading-8 font-semibold tracking-tight text-[#0F172A]">
+        <h1 className="text-[26px] leading-8 font-semibold tracking-tight text-[#0F172A] sm:text-[30px] sm:leading-9">
           {title}
         </h1>
         {subtitle && (
-          <p className="text-sm leading-5 text-[#475569]">{subtitle}</p>
+          <p className="text-sm leading-6 text-[#475569] sm:text-[15px]">
+            {subtitle}
+          </p>
         )}
       </div>
       {action && <div className="flex flex-wrap items-center gap-2">{action}</div>}

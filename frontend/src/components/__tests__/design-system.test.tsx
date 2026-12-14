@@ -79,7 +79,11 @@ describe('Stage 1 Task 1.2 Design System & Foundational Components', () => {
       <div>
         <PageHeader title="Header Title" breadcrumbs={['Home', 'Section']} />
         <Card>Card Body</Card>
-        <KpiCard label="Unique Placed" value={145} />
+        <KpiCard
+          label="Flagged Discrepancies"
+          value={3}
+          badge={<StatusBadge tone="flagged">Pending Verification</StatusBadge>}
+        />
         <SkeletonCard />
         <EmptyState title="No Drives" description="Try clearing filters." />
       </div>,
@@ -87,7 +91,17 @@ describe('Stage 1 Task 1.2 Design System & Foundational Components', () => {
 
     expect(screen.getByText('Header Title')).toBeInTheDocument();
     expect(screen.getByText('Card Body')).toBeInTheDocument();
-    expect(screen.getByText('145')).toBeInTheDocument();
+
+    const labelEl = screen.getByText('Flagged Discrepancies');
+    const valueEl = screen.getByText('3');
+    const badgeEl = screen.getByText('Pending Verification');
+    expect(labelEl).toBeInTheDocument();
+    expect(valueEl).toBeInTheDocument();
+    expect(badgeEl).toBeInTheDocument();
+    // Badge sits in the KPI value row so it never squeezes the label row
+    expect(labelEl.parentElement).not.toContainElement(badgeEl);
+    expect(valueEl.parentElement).toContainElement(badgeEl);
+
     expect(screen.getByText('No Drives')).toBeInTheDocument();
   });
 

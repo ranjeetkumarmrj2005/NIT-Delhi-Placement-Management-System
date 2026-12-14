@@ -76,7 +76,7 @@ export function SidebarNav({
     return (
       <div
         role="status"
-        className="rounded-lg border border-[#334155] bg-[#1E293B]/60 px-3 py-3 text-xs leading-5 text-[#CBD5E1]"
+        className="rounded-lg border border-[#334155] bg-[#1E293B]/60 px-3.5 py-3.5 text-[13px] leading-5 text-[#CBD5E1]"
       >
         {emptyMessage}
       </div>
@@ -85,12 +85,12 @@ export function SidebarNav({
 
   return (
     <div className="space-y-4">
-      <div className="space-y-1">
-        <p className="px-3 pb-1 text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase">
+      <div className="space-y-1.5">
+        <p className="px-3.5 pb-1 text-xs font-semibold tracking-wider text-[#94A3B8] uppercase">
           Menu
         </p>
 
-        <ul className="space-y-1">
+        <ul className="space-y-1.5">
           {items.map((item) => {
             const Icon = NAV_ICON_MAP[item.icon];
             const isActive = item.id === activeItemId;
@@ -102,7 +102,7 @@ export function SidebarNav({
                   onClick={() => onSelectItem(item.id)}
                   aria-current={isActive ? 'page' : undefined}
                   className={[
-                    'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]',
+                    'flex min-h-[42px] w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-left text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]',
                     isActive
                       ? 'bg-[#1E3A8A] font-medium text-white shadow-xs'
                       : 'font-normal text-[#CBD5E1] hover:bg-[#1E293B] hover:text-white',
@@ -110,7 +110,7 @@ export function SidebarNav({
                 >
                   <Icon
                     className={[
-                      'h-4 w-4 shrink-0',
+                      'h-[18px] w-[18px] shrink-0',
                       isActive ? 'text-white' : 'text-[#94A3B8]',
                     ].join(' ')}
                     aria-hidden="true"
@@ -126,7 +126,7 @@ export function SidebarNav({
       {optionalNotice && (
         <div
           role="note"
-          className="rounded-lg border border-[#334155] bg-[#1E293B]/70 px-3 py-2.5 text-xs leading-5 text-[#CBD5E1]"
+          className="rounded-lg border border-[#334155] bg-[#1E293B]/70 px-3.5 py-3 text-[13px] leading-5 text-[#CBD5E1]"
         >
           {optionalNotice}
         </div>

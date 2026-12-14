@@ -191,9 +191,9 @@ Every authenticated user sees the **same outer shell**, while the navigation lin
 | Role | Sidebar Navigation Items | Excluded / Blocked Areas |
 | :--- | :--- | :--- |
 | **Student** | `Dashboard`, `My Profile (Locked)`, `Eligible Opportunities`, `All Drives`, `My Applications`, `Notifications` | Other students' profiles/docs, HR contact details, T&P operational tools, verification queue, admin tools |
-| **T&P Coordinator** | `Dashboard`, `Companies`, `Recruitment Drives`, `Applicants & Excel Import/Export`, `Announcements`, `Operational Reports`, `Notifications` | Certificate verification / academic correction queue (unless authorized — `PENDING Q13/Q14`), Super Admin settings |
+| **T&P Coordinator** | `Dashboard`, `Companies`, `Recruitment Drives`, `Applicants & Excel`, `Announcements`, `Operational Reports`, `Notifications` | Certificate verification / academic correction queue (unless authorized — `PENDING Q13/Q14`), Super Admin settings |
 | **Senior T&P Coordinator** | `Dashboard`, `Verification Queue`, `Student Corrections`, `Companies`, `Recruitment Drives`, `Applicants & Results`, `Notifications` | Faculty-only override decision approval (`§3.3`), Super Admin account/role management |
-| **Faculty Coordinator / TPO** | `Dashboard`, `Verification Reviews & Overrides`, `Company & Drive Approvals`, `Analytics & Reports`, `Coordinator Audit Summary`, `Notifications` | Super Admin system settings (`§3.3` `Cond.` user management noted `PENDING Q13`) |
+| **Faculty Coordinator / TPO** | `Dashboard`, `Reviews & Overrides`, `Drive & Co. Approvals`, `Analytics & Reports`, `Audit Summary`, `Notifications` | Super Admin system settings (`§3.3` `Cond.` user management noted `PENDING Q13`) |
 | **Recruiter / HR** *(Optional — `PENDING Q08`)* | `Dashboard`, `Company Profile`, `Propose Drive`, `Shared Applicants`, `Submit Results` | Other companies' drives/applicants, student bonafide certificates/grade cards, internal analytics |
 | **Super Admin** | `Dashboard`, `User Accounts`, `Roles & Permissions`, `System Settings`, `Audit Logs` | Routine academic verification, certificate viewing, or running recruitment drives |
 

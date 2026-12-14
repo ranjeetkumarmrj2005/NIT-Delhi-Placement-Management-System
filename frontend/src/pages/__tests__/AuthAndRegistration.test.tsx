@@ -467,6 +467,7 @@ describe('Stage 1 Task 1.5 Login and Registration Layouts', () => {
   it('switches among Role Workspace, Login, Student Registration, and Recruiter Request in dev mode', () => {
     render(<App />);
 
+    fireEvent.click(screen.getByRole('button', { name: 'Dev Preview' }));
     fireEvent.change(
       screen.getByLabelText('Preview screen (development only)'),
       { target: { value: 'login' } },
@@ -474,7 +475,12 @@ describe('Stage 1 Task 1.5 Login and Registration Layouts', () => {
     expect(
       screen.getByText('Sign In to Placement Portal'),
     ).toBeInTheDocument();
+    expect(
+      screen.queryByText('Development Preview — Not Authentication'),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Dev Preview' })).toHaveFocus();
 
+    fireEvent.click(screen.getByRole('button', { name: 'Dev Preview' }));
     fireEvent.change(
       screen.getByLabelText('Preview screen (development only)'),
       { target: { value: 'student-registration' } },
@@ -482,7 +488,9 @@ describe('Stage 1 Task 1.5 Login and Registration Layouts', () => {
     expect(
       screen.getByText('Student Placement Registration'),
     ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Dev Preview' })).toHaveFocus();
 
+    fireEvent.click(screen.getByRole('button', { name: 'Dev Preview' }));
     fireEvent.change(
       screen.getByLabelText('Preview screen (development only)'),
       { target: { value: 'recruiter-registration' } },
@@ -490,11 +498,18 @@ describe('Stage 1 Task 1.5 Login and Registration Layouts', () => {
     expect(
       screen.getByText('Recruiter & Company Access Request'),
     ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Dev Preview' })).toHaveFocus();
   });
 
   it('keeps SignedOutWorkspace free of dev switchers, auth forms, registration forms, and synthetic personas', () => {
     render(<SignedOutWorkspace />);
 
+    expect(
+      screen.queryByRole('button', { name: 'Dev Preview' }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('Development Preview — Not Authentication'),
+    ).not.toBeInTheDocument();
     expect(
       screen.queryByLabelText('Preview screen (development only)'),
     ).not.toBeInTheDocument();

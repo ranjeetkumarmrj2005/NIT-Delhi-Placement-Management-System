@@ -16,9 +16,31 @@ export interface AppLayoutProps {
     | ((context: { closeDrawer: () => void; isMobileDrawer: boolean }) => ReactNode);
   /** Optional custom actions placed in the right side of the top header. */
   headerActions?: ReactNode;
+  /** Optional workspace canvas class (defaults to approved #F8FAFC light theme). */
+  canvasClassName?: string;
   /** Main page content rendered inside the light SaaS workspace container. */
   children: ReactNode;
 }
+
+function getInitials(label: string, fallback = 'PM'): string {
+  const words = label
+    .trim()
+    .split(/\s+/)
+    .filter((word) => word.length > 0 && !word.endsWith('.') && word !== '&');
+
+  if (words.length >= 2) {
+    return `${words[0][0]}${words[words.length - 1][0]}`.toUpperCase();
+  }
+  if (words.length === 1 && words[0].length >= 2) {
+    return words[0].slice(0, 2).toUpperCase();
+  }
+  if (words.length === 1) {
+    return words[0][0].toUpperCase();
+  }
+  return fallback;
+}
+
+const DESKTOP_BREAKPOINT_QUERY = '(min-width: 1024px)';
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -39,6 +61,7 @@ export function AppLayout({
   userName = 'Guest User',
   sidebar,
   headerActions,
+  canvasClassName = 'bg-[#F8FAFC]',
   children,
 }: AppLayoutProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -46,13 +69,34 @@ export function AppLayout({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
   const wasDrawerOpen = useRef(false);
+  const closedByBreakpointRef = useRef(false);
 
   useEffect(() => {
     if (drawerOpen) {
+      const mediaQuery =
+        typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+          ? window.matchMedia(DESKTOP_BREAKPOINT_QUERY)
+          : null;
+
+      closedByBreakpointRef.current = false;
       wasDrawerOpen.current = true;
       const previousOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       closeButtonRef.current?.focus();
+
+      function closeIfDesktopBreakpoint() {
+        if (mediaQuery?.matches) {
+          closedByBreakpointRef.current = true;
+          setDrawerOpen(false);
+        }
+      }
+
+      function handleBreakpointChange(event: MediaQueryListEvent) {
+        if (event.matches) {
+          closedByBreakpointRef.current = true;
+          setDrawerOpen(false);
+        }
+      }
 
       function handleKeyDown(event: KeyboardEvent) {
         if (event.key === 'Escape') {
@@ -90,15 +134,36 @@ export function AppLayout({
       }
 
       window.addEventListener('keydown', handleKeyDown);
+      window.addEventListener('resize', closeIfDesktopBreakpoint);
+      if (mediaQuery) {
+        if (typeof mediaQuery.addEventListener === 'function') {
+          mediaQuery.addEventListener('change', handleBreakpointChange);
+        } else {
+          mediaQuery.addListener(handleBreakpointChange);
+        }
+      }
+
       return () => {
         window.removeEventListener('keydown', handleKeyDown);
+        window.removeEventListener('resize', closeIfDesktopBreakpoint);
+        if (mediaQuery) {
+          if (typeof mediaQuery.removeEventListener === 'function') {
+            mediaQuery.removeEventListener('change', handleBreakpointChange);
+          } else {
+            mediaQuery.removeListener(handleBreakpointChange);
+          }
+        }
         document.body.style.overflow = previousOverflow;
       };
     }
 
     if (wasDrawerOpen.current) {
+      const closedByBreakpoint = closedByBreakpointRef.current;
       wasDrawerOpen.current = false;
-      menuButtonRef.current?.focus();
+      closedByBreakpointRef.current = false;
+      if (!closedByBreakpoint) {
+        menuButtonRef.current?.focus();
+      }
     }
   }, [drawerOpen]);
 
@@ -111,13 +176,13 @@ export function AppLayout({
 
     return (
       <div className="flex h-full flex-col bg-[#0F172A] text-[#CBD5E1]">
-        {/* Brand Header */}
+        {/* Brand Header (64px matching desktop topbar hairline) */}
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#1E293B] px-5">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A8A] text-white">
-              <Shield className="h-4 w-4" aria-hidden="true" />
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1E3A8A] text-white">
+              <Shield className="h-[18px] w-[18px]" aria-hidden="true" />
             </div>
-            <span className="text-sm font-semibold tracking-tight text-white">
+            <span className="text-[15px] font-semibold tracking-tight text-white">
               {portalName}
             </span>
           </div>
@@ -128,52 +193,53 @@ export function AppLayout({
               type="button"
               onClick={() => setDrawerOpen(false)}
               aria-label="Close navigation menu"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#CBD5E1] transition-colors duration-150 hover:bg-[#1E293B] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#CBD5E1] transition-colors duration-150 hover:bg-[#1E293B] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
           )}
-        </div>
-
-        {/* Role / Context Indicator */}
-        <div className="border-b border-[#1E293B] px-5 py-3.5">
-          <p className="text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase">
-            Workspace View
-          </p>
-          <p className="mt-1 text-sm font-medium text-white">{roleLabel}</p>
         </div>
 
         {/* Navigation Slot */}
         <nav
           aria-label={isMobileDrawer ? 'Mobile navigation' : 'Primary navigation'}
-          className="flex-1 overflow-y-auto px-3 py-4"
+          className="flex-1 overflow-y-auto px-3.5 py-5"
         >
           {resolvedSidebar ?? (
-            <div className="space-y-1">
-              <p className="px-3 pb-1 text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase">
+            <div className="space-y-1.5">
+              <p className="px-3.5 pb-1 text-xs font-semibold tracking-wider text-[#94A3B8] uppercase">
                 Menu
               </p>
-              <div className="rounded-lg bg-[#1E3A8A] px-3 py-2 text-sm font-medium text-white">
+              <div className="rounded-lg bg-[#1E3A8A] px-3.5 py-2.5 text-sm font-medium text-white">
                 Overview
               </div>
-              <p className="px-3 pt-2 text-xs leading-5 text-[#94A3B8]">
+              <p className="px-3.5 pt-2 text-[13px] leading-5 text-[#94A3B8]">
                 Role-specific navigation links will appear here.
               </p>
             </div>
           )}
         </nav>
 
-        {/* Sidebar Footer */}
-        <div className="border-t border-[#1E293B] px-5 py-3.5">
-          <p className="text-[11px] font-medium text-[#94A3B8]">Signed in as</p>
-          <p className="truncate text-sm font-medium text-white">{userName}</p>
+        {/* Compact Sidebar Footer (Role Label Only) */}
+        <div className="border-t border-[#1E293B] px-4 py-3.5">
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1E293B] text-xs font-semibold text-white"
+            >
+              {getInitials(roleLabel, 'WS')}
+            </span>
+            <p className="truncate text-sm font-medium text-white">
+              {roleLabel}
+            </p>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC] text-[#0F172A]">
+    <div className={`flex min-h-screen text-[#0F172A] ${canvasClassName}`}>
       {/* Desktop Fixed Navy Sidebar (>= 1024px) */}
       <aside
         aria-hidden={drawerOpen || undefined}
@@ -212,60 +278,68 @@ export function AppLayout({
         inert={drawerOpen}
         className="flex min-w-0 flex-1 flex-col"
       >
-        {/* Top Header Bar */}
-        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-[#E2E8F0] bg-white px-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
-            <button
-              ref={menuButtonRef}
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              aria-label="Open navigation menu"
-              aria-expanded={drawerOpen}
-              aria-controls="mobile-navigation-drawer"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] lg:hidden"
-            >
-              <Menu className="h-4 w-4" aria-hidden="true" />
-            </button>
+        {/* Top Header Bar (Approved 64px Baseline Aligned to Content Rails) */}
+        <header className="sticky top-0 z-30 h-16 shrink-0 border-b border-[#E2E8F0] bg-white">
+          <div className="mx-auto flex h-full w-full max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-8">
+            <div className="flex min-w-0 items-center gap-3">
+              <button
+                ref={menuButtonRef}
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                aria-label="Open navigation menu"
+                aria-expanded={drawerOpen}
+                aria-controls="mobile-navigation-drawer"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] lg:hidden"
+              >
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              </button>
 
-            <span className="truncate text-sm font-semibold text-[#0F172A] lg:hidden">
-              {portalName}
-            </span>
-
-            <span className="hidden items-center rounded-full border border-[#CBD5E1] bg-[#F1F5F9] px-3 py-1 text-xs font-medium text-[#475569] sm:inline-flex">
-              {seasonLabel}
-            </span>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            {headerActions}
-            <button
-              type="button"
-              disabled
-              aria-disabled="true"
-              aria-label="Notifications (coming soon)"
-              title="Notifications will be enabled in a future step"
-              className="inline-flex h-9 w-9 shrink-0 cursor-not-allowed items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] opacity-60"
-            >
-              <Bell className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <div className="hidden items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 sm:flex">
-              <span className="text-xs font-medium text-[#0F172A]">
-                {userName}
+              <span className="truncate text-sm font-semibold text-[#0F172A] sm:text-[15px] lg:hidden">
+                {portalName}
               </span>
+
+              <span className="hidden items-center rounded-full border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-1 text-[13px] font-medium text-[#475569] sm:inline-flex">
+                {seasonLabel}
+              </span>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2.5">
+              {headerActions}
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                aria-label="Notifications (coming soon)"
+                title="Notifications will be enabled in a future step"
+                className="inline-flex h-10 w-10 shrink-0 cursor-not-allowed items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] opacity-60"
+              >
+                <Bell className="h-[18px] w-[18px]" aria-hidden="true" />
+              </button>
+              <div className="flex h-10 items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2 sm:px-3">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1E3A8A] text-[11px] font-semibold text-white"
+                >
+                  {getInitials(userName, 'GU')}
+                </span>
+                <span className="hidden text-[13px] font-medium text-[#0F172A] sm:inline">
+                  {userName}
+                </span>
+              </div>
             </div>
           </div>
         </header>
 
         {/* Main Scrollable Content Area */}
         <main className="flex-1">
-          <div className="mx-auto w-full max-w-[1360px] px-4 py-6 sm:px-6 lg:py-8">
+          <div className="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-8 lg:py-8">
             {children}
           </div>
         </main>
 
         {/* Neutral Footer */}
-        <footer className="border-t border-[#E2E8F0] bg-white px-4 py-4 sm:px-6">
-          <div className="mx-auto flex max-w-[1360px] flex-col gap-1 text-xs text-[#64748B] sm:flex-row sm:items-center sm:justify-between">
+        <footer className="border-t border-[#E2E8F0] bg-white px-4 py-4 sm:px-8">
+          <div className="mx-auto flex max-w-[1400px] flex-col gap-1 text-[13px] text-[#64748B] sm:flex-row sm:items-center sm:justify-between">
             <span>{portalName}</span>
             <span>
               Independent software development prototype — not an official

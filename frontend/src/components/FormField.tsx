@@ -40,12 +40,12 @@ export function FormField({
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-xs text-[#B91C1C]">
+        <p id={`${id}-error`} role="alert" className="text-[13px] leading-5 text-[#B91C1C]">
           {error}
         </p>
       ) : (
         helperText && (
-          <p id={`${id}-helper`} className="text-xs text-[#64748B]">
+          <p id={`${id}-helper`} className="text-[13px] leading-5 text-[#64748B]">
             {helperText}
           </p>
         )
@@ -81,7 +81,7 @@ export function TextInput({
     <input
       readOnly={readOnly}
       aria-invalid={hasError || undefined}
-      className={`h-9 w-full rounded-lg border px-3 text-sm transition-colors duration-150 placeholder:text-[#94A3B8] focus-visible:outline-2 focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:opacity-60 ${stateClasses} ${fontClass} ${className}`}
+      className={`h-11 w-full rounded-lg border px-3.5 text-sm transition-colors duration-150 placeholder:text-[#94A3B8] focus-visible:outline-2 focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:opacity-60 sm:h-10 ${stateClasses} ${fontClass} ${className}`}
       {...rest}
     />
   );
@@ -107,7 +107,7 @@ export function SelectInput({
   return (
     <select
       aria-invalid={hasError || undefined}
-      className={`h-9 w-full rounded-lg border px-3 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:opacity-60 ${stateClasses} ${className}`}
+      className={`h-11 w-full rounded-lg border px-3.5 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:opacity-60 sm:h-10 ${stateClasses} ${className}`}
       {...rest}
     >
       {children}
@@ -139,7 +139,7 @@ export function TextareaInput({
     <textarea
       readOnly={readOnly}
       aria-invalid={hasError || undefined}
-      className={`min-h-[84px] w-full rounded-lg border px-3 py-2 text-sm transition-colors duration-150 placeholder:text-[#94A3B8] focus-visible:outline-2 focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:opacity-60 ${stateClasses} ${className}`}
+      className={`min-h-[92px] w-full rounded-lg border px-3.5 py-2.5 text-sm transition-colors duration-150 placeholder:text-[#94A3B8] focus-visible:outline-2 focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:opacity-60 ${stateClasses} ${className}`}
       {...rest}
     />
   );

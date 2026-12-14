@@ -34,7 +34,7 @@ const EXPECTED_ROLE_MENUS: Record<
       'Dashboard',
       'Companies',
       'Recruitment Drives',
-      'Applicants & Excel Import/Export',
+      'Applicants & Excel',
       'Announcements',
       'Operational Reports',
       'Notifications',
@@ -42,7 +42,7 @@ const EXPECTED_ROLE_MENUS: Record<
     excluded: [
       'Verification Queue',
       'Student Corrections',
-      'Verification Reviews & Overrides',
+      'Reviews & Overrides',
       'User Accounts',
     ],
   },
@@ -57,7 +57,7 @@ const EXPECTED_ROLE_MENUS: Record<
       'Notifications',
     ],
     excluded: [
-      'Verification Reviews & Overrides',
+      'Reviews & Overrides',
       'User Accounts',
       'Roles & Permissions',
     ],
@@ -65,10 +65,10 @@ const EXPECTED_ROLE_MENUS: Record<
   faculty_coordinator: {
     expected: [
       'Dashboard',
-      'Verification Reviews & Overrides',
-      'Company & Drive Approvals',
+      'Reviews & Overrides',
+      'Drive & Co. Approvals',
       'Analytics & Reports',
-      'Coordinator Audit Summary',
+      'Audit Summary',
       'Notifications',
     ],
     excluded: [
@@ -141,7 +141,15 @@ describe('Stage 1 Task 1.4 Role-Aware Navigation and Sidebar', () => {
   it('switches roles via the dev-only preview selector, resets active item to Dashboard, and shows plain-English optional portal notice', () => {
     render(<App />);
 
-    expect(screen.getByText('Dev Role Preview (Not Auth)')).toBeInTheDocument();
+    const devPreviewToggle = screen.getByRole('button', {
+      name: 'Dev Preview',
+    });
+    expect(devPreviewToggle).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(devPreviewToggle);
+
+    expect(
+      screen.getByText('Development Preview — Not Authentication'),
+    ).toBeInTheDocument();
     const roleSelect = screen.getByLabelText(
       'Preview workspace role (development only)',
     );
@@ -159,8 +167,12 @@ describe('Stage 1 Task 1.4 Role-Aware Navigation and Sidebar', () => {
       screen.getByRole('heading', { level: 1, name: 'Eligible Opportunities' }),
     ).toBeInTheDocument();
 
-    // Switch to Senior T&P Coordinator -> resets unavailable Student destination to Dashboard
+    // Switch to Senior T&P Coordinator -> resets unavailable Student destination to Dashboard and auto-closes panel
     fireEvent.change(roleSelect, { target: { value: 'senior_coordinator' } });
+    expect(
+      screen.queryByText('Development Preview — Not Authentication'),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Dev Preview' })).toHaveFocus();
     expect(screen.getAllByText('Ananya Nair').length).toBeGreaterThan(0);
     expect(
       within(primaryNav).getByRole('button', { name: 'Dashboard' }),
@@ -175,11 +187,32 @@ describe('Stage 1 Task 1.4 Role-Aware Navigation and Sidebar', () => {
       within(primaryNav).getByRole('button', { name: 'Verification Queue' }),
     ).toBeInTheDocument();
 
-    // Switch to optional Recruiter / HR -> displays plain-English pending policy note without Q08
-    fireEvent.change(roleSelect, { target: { value: 'recruiter' } });
-    expect(screen.getByText('Optional Portal Preview')).toBeInTheDocument();
-    expect(screen.getByText('Policy Pending')).toBeInTheDocument();
+    // Re-open panel and switch to optional Recruiter / HR -> auto-closes again and displays plain-English pending notice
+    fireEvent.click(screen.getByRole('button', { name: 'Dev Preview' }));
+    fireEvent.change(
+      screen.getByLabelText('Preview workspace role (development only)'),
+      { target: { value: 'recruiter' } },
+    );
+    expect(
+      screen.queryByText('Development Preview — Not Authentication'),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Dev Preview' })).toHaveFocus();
+    expect(
+      screen.getByText(/Optional Portal Preview — Institutional Approval Required/i),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Pending Approval')).toBeInTheDocument();
     expect(screen.queryByText(/\bQ\d{2}\b/)).not.toBeInTheDocument();
+
+    // Re-open panel and press Escape -> collapses and restores focus to its toggle
+    fireEvent.click(screen.getByRole('button', { name: 'Dev Preview' }));
+    expect(
+      screen.getByText('Development Preview — Not Authentication'),
+    ).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(
+      screen.queryByText('Development Preview — Not Authentication'),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Dev Preview' })).toHaveFocus();
   });
 
   it('closes the mobile navigation drawer when a sidebar destination is selected and traps keyboard focus across SidebarNav items', () => {

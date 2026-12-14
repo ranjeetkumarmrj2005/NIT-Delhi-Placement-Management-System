@@ -104,7 +104,7 @@ export const ROLE_NAVIGATION: Record<UserRole, RoleNavigationConfig> = {
       },
       {
         id: 'applicants-excel',
-        label: 'Applicants & Excel Import/Export',
+        label: 'Applicants & Excel',
         icon: 'excel',
         summary:
           'Filter drive applicants, export sheets, and upload shortlist or round results with preview.',
@@ -204,14 +204,14 @@ export const ROLE_NAVIGATION: Record<UserRole, RoleNavigationConfig> = {
       },
       {
         id: 'verification-overrides',
-        label: 'Verification Reviews & Overrides',
+        label: 'Reviews & Overrides',
         icon: 'overrides',
         summary:
           'Review flagged student records and approve, reject, or override decisions with recorded reasons.',
       },
       {
         id: 'company-drive-approvals',
-        label: 'Company & Drive Approvals',
+        label: 'Drive & Co. Approvals',
         icon: 'approvals',
         summary:
           'Review company registrations and job postings requiring faculty approval.',
@@ -225,7 +225,7 @@ export const ROLE_NAVIGATION: Record<UserRole, RoleNavigationConfig> = {
       },
       {
         id: 'coordinator-audit',
-        label: 'Coordinator Audit Summary',
+        label: 'Audit Summary',
         icon: 'auditSummary',
         summary:
           'Inspect recorded verification decisions, data corrections, and override history.',
