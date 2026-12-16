@@ -29,7 +29,9 @@ export function EmptyState({
       <p className="mx-auto mt-1.5 max-w-md text-sm leading-6 text-[#475569]">
         {description}
       </p>
-      {action && <div className="mt-4 flex justify-center">{action}</div>}
+      {action && (
+        <div className="mt-4 flex flex-wrap justify-center gap-2">{action}</div>
+      )}
     </Card>
   );
 }

@@ -1,12 +1,14 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 import { Loader2 } from 'lucide-react';
 import type { ButtonSize, ButtonVariant } from '../types/ui';
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends ComponentPropsWithRef<'button'> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   isLoading?: boolean;
+  fullWidth?: boolean;
   leftIcon?: ReactNode;
+  rightIcon?: ReactNode;
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
@@ -14,6 +16,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     'bg-[#2563EB] text-white border border-transparent hover:bg-[#1D4ED8] shadow-xs',
   secondary:
     'bg-white text-[#0F172A] border border-[#CBD5E1] hover:bg-[#F8FAFC] hover:border-[#94A3B8] shadow-xs',
+  outline:
+    'bg-transparent text-[#1E3A8A] border border-[#CBD5E1] hover:bg-[#EFF6FF] hover:border-[#2563EB] hover:text-[#1D4ED8]',
   ghost:
     'bg-transparent text-[#475569] border border-transparent hover:bg-[#F1F5F9] hover:text-[#0F172A]',
   danger:
@@ -27,27 +31,38 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 /**
- * Foundational SaaS action button with accessible focus ring and loading indicator.
+ * Foundational SaaS action button with accessible focus ring, loading guard, and icon slots.
  */
 export function Button({
   variant = 'primary',
   size = 'md',
   isLoading = false,
+  fullWidth = false,
   disabled,
   leftIcon,
+  rightIcon,
   className = '',
   type = 'button',
+  onClick,
   children,
   ...rest
 }: ButtonProps) {
   const isDisabled = Boolean(disabled || isLoading);
+  const widthClass = fullWidth ? 'w-full' : '';
 
   return (
     <button
       type={type}
       disabled={isDisabled}
       aria-busy={isLoading || undefined}
-      className={`inline-flex items-center justify-center rounded-lg font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:opacity-55 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      onClick={(event) => {
+        if (isDisabled) {
+          event.preventDefault();
+          return;
+        }
+        onClick?.(event);
+      }}
+      className={`inline-flex items-center justify-center rounded-lg font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:opacity-55 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${widthClass} ${className}`}
       {...rest}
     >
       {isLoading ? (
@@ -56,6 +71,7 @@ export function Button({
         leftIcon
       )}
       <span>{children}</span>
+      {!isLoading && rightIcon}
     </button>
   );
 }

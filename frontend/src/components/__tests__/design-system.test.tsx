@@ -105,15 +105,52 @@ describe('Stage 1 Task 1.2 Design System & Foundational Components', () => {
     expect(screen.getByText('No Drives')).toBeInTheDocument();
   });
 
-  it('renders the isolated developer DesignSystemShowcase without official endorsement claims', () => {
+  it('renders the isolated developer DesignSystemShowcase organized into Batch 1.7.1 sections without official endorsement claims', () => {
     render(<DesignSystemShowcase />);
 
     expect(
       screen.getByText('Design System & Component Foundation'),
     ).toBeInTheDocument();
     expect(
+      screen.getByText('Task 1.7 Component Showcase'),
+    ).toBeInTheDocument();
+    expect(
       screen.getByText('Developer-Only Component Showcase — Neutral Branding Only'),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: /1\. Form Controls & Validation States/i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: /2\. Button Variants & Interaction States/i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: /3\. Status Indicators/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: /4\. Empty, Loading, Error & Access Boundary States/i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: /5\. Data Table & Filter Bar/i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: /6\. Confirmation Modal/i,
+      }),
+    ).toBeInTheDocument();
     expect(screen.queryByText(/officially endorsed/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/\bQ\d{2}\b/)).not.toBeInTheDocument();
   });
 });
